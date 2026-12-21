@@ -1,0 +1,15 @@
+{
+  "name": "egx-engine",
+  "version": "1.0.0",
+  "description": "محرك تحليلي حتمي للبورصة المصرية EGX — مسح سوق، قرارات، خطة يومية، وباك تست",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "report": "node daily-report.mjs",
+    "backtest": "node backtest-cli.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

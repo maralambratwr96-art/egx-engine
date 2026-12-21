@@ -1,0 +1,15 @@
+# نشر EGX ENGINE على Render (مجاني للنسخة المبدئية)
+# ملاحظة: الراوتر بياخد PORT من المنصة تلقائيًا، وHOST لازم 0.0.0.0
+services:
+  - type: web
+    name: egx-engine
+    runtime: node
+    plan: free
+    buildCommand: "node --version"
+    startCommand: "node server.mjs"
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: 20.11.0

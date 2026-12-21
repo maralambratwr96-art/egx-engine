@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b10" />
+  <meta name="description" content="EGX ENGINE — محرك تحليل حتمي للبورصة المصرية: مسح 44 سهم، قرارات شراء ومراقبة بالقواعد، خطة يومية للجلسة القادمة، باك تست حقيقي، وعائد حقيقي مقابل الأذون والتضخم." />
+  <meta name="keywords" content="البورصة المصرية, EGX, أسهم مصر, تحليل فني, باك تست, EGX30, محفظة, تداول" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EGX ENGINE — محرك تحليل البورصة المصرية" />
+  <meta property="og:description" content="تحليل حتمي لـ44 سهم مصري: قرارات، خطة يومية، باك تست، وعائد حقيقي مقابل الأذون." />
+  <meta property="og:locale" content="ar_EG" />
+  <meta name="twitter:card" content="summary" />
+  <title>EGX ENGINE — محرك تحليل البورصة المصرية</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">EGX<span>ENGINE</span></div>
+      <div class="brand-text">
+        <h1>محرك التحليل الحتمي للبورصة المصرية</h1>
+        <p>تحليل لحظي · قرارات بالقواعد · خطة يومية · باك تست حقيقي</p>
+      </div>
+    </div>
+    <div class="top-status">
+      <span id="sessionBadge" class="badge neutral">جاري التحميل…</span>
+      <span id="cairoClock" class="muted clock">—</span>
+      <button id="refreshAll" class="btn ghost" title="تحديث البيانات">⟳ تحديث</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="active">نظرة السوق</button>
+    <button data-tab="scan">مسح السوق</button>
+    <button data-tab="analyze">تحليل سهم</button>
+    <button data-tab="plan">خطة بكرة</button>
+    <button data-tab="journal">السجل</button>
+    <button data-tab="backtest">باك تست</button>
+  </nav>
+
+  <main>
+    <!-- نظرة السوق -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="grid stats" id="overviewStats"></div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>مؤشر السوق (متساوي الأوزان)</h2>
+            <span id="indexMeta" class="muted small"></span>
+          </div>
+          <canvas id="indexChart" class="chart short"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>حالة السوق</h2><span class="muted small">قرار المحرك</span></div>
+          <div id="marketState" class="market-state">…</div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h2>أقوى الأسهم</h2><span class="muted small">حسب التقييم</span></div>
+          <div id="topScores" class="list">…</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>التحركات</h2><span class="muted small">أعلى / أقل تغير</span></div>
+          <div id="movers" class="movers">…</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>القطاعات</h2><span class="muted small">متوسط التقييم</span></div>
+        <div id="sectors" class="sectors">…</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>رادار الحدود السعرية</h2><span class="muted small">حد الحركة ±10% · المقفول تنفيذه صعب</span></div>
+        <div id="limitRadar" class="radar">…</div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h2>الدوران القطاعي</h2><span class="muted small">قوة نسبية مقابل السوق (20 جلسة)</span></div>
+          <div id="rotation" class="sectors">…</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>قادة وذيول</h2><span class="muted small">أقوى/أضعف 6 أسهم نسبيًا</span></div>
+          <div id="rotationLeaders" class="movers">…</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>خريطة السوق</h2>
+          <div class="seg" id="heatToggle">
+            <button data-mode="change" class="active">التغير</button>
+            <button data-mode="score">التقييم</button>
+          </div>
+        </div>
+        <div id="heatmap" class="heatmap">…</div>
+      </div>
+    </section>
+
+    <!-- مسح السوق -->
+    <section id="tab-scan" class="tab-panel">
+      <div class="toolbar">
+        <div class="seg" id="scanTf">
+          <button data-tf="1d" class="active">يومي</button>
+          <button data-tf="15m">لحظي 15 دقيقة</button>
+        </div>
+        <button id="scanRefresh" class="btn">مسح جديد</button>
+        <span id="scanMeta" class="muted small"></span>
+      </div>
+      <div id="scanSummary" class="chips"></div>
+      <div class="toolbar filters">
+        <div class="seg" id="scanFilters">
+          <button data-f="ALL" class="active">الكل</button>
+          <button data-f="BUY">شراء</button>
+          <button data-f="WATCH">مراقبة</button>
+          <button data-f="AVOID">تجنب</button>
+        </div>
+        <input id="scanSearch" class="input" placeholder="فلتر بالرمز أو الاسم أو القطاع…" />
+      </div>
+      <div class="card table-wrap">
+        <table id="scanTable">
+          <thead>
+            <tr>
+              <th>#</th><th>السهم</th><th>القطاع</th><th>السعر</th><th>التغير</th><th>RS</th>
+              <th>التقييم</th><th>القرار</th><th>دخول</th><th>وقف</th><th>هدف 1</th><th>R:R</th><th>ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="12" class="empty-cell">جاري المسح…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- تحليل سهم -->
+    <section id="tab-analyze" class="tab-panel">
+      <div class="toolbar">
+        <select id="anSymbol" class="input select"></select>
+        <div class="seg" id="anTf">
+          <button data-tf="1d" class="active">يومي</button>
+          <button data-tf="1h">ساعة</button>
+          <button data-tf="15m">15 دقيقة</button>
+        </div>
+        <button id="anRun" class="btn">تحليل</button>
+        <span id="anMeta" class="muted small"></span>
+      </div>
+      <div id="anContent" class="empty">اختار سهم واضغط تحليل.</div>
+    </section>
+
+    <!-- خطة بكرة -->
+    <section id="tab-plan" class="tab-panel">
+      <div class="toolbar">
+        <button id="planRefresh" class="btn">ولّد خطة جديدة</button>
+        <span id="planMeta" class="muted small"></span>
+      </div>
+      <div id="planContent" class="empty">اضغط «ولّد خطة جديدة» أو استنى الخطة المحفوظة.</div>
+    </section>
+
+    <!-- السجل -->
+    <section id="tab-journal" class="tab-panel">
+      <div class="toolbar">
+        <button id="journalRefresh" class="btn">تحديث التقييم</button>
+        <span id="journalMeta" class="muted small"></span>
+      </div>
+      <div id="journalStats" class="grid stats"></div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h2>المحفظة الورقية</h2><span class="muted small">كل قرار = 1% مخاطرة · R تراكمي</span></div>
+          <canvas id="journalChart" class="chart equity"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>حسب الدرجة</h2><span class="muted small">هل الدرجات بتفرق فعلًا؟</span></div>
+          <div id="journalGrades" class="sectors"></div>
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table id="journalTable">
+          <thead>
+            <tr><th>تاريخ القرار</th><th>السهم</th><th>القرار</th><th>الدرجة</th><th>دخول</th><th>وقف</th><th>هدف</th><th>الحالة</th><th>R</th><th>أقصى R</th><th>أيام</th></tr>
+          </thead>
+          <tbody><tr><td colspan="11" class="empty-cell">افتح الخطة أول مرة عشان القرارات تتسجل.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- باك تست -->
+    <section id="tab-backtest" class="tab-panel">
+      <form id="btForm" class="card form-grid">
+        <label>النطاق
+          <select id="btScope" class="input select">
+            <option value="single">سهم واحد</option>
+            <option value="universe">كل السوق (44 حساب منفصل)</option>
+            <option value="portfolio">محفظة مشتركة (رأس مال واحد)</option>
+          </select>
+        </label>
+        <label>السهم
+          <select id="btSymbol" class="input select"></select>
+        </label>
+        <label>أقل تقييم للدخول
+          <input id="btMinScore" class="input" type="number" value="65" min="0" max="100" />
+        </label>
+        <label>رأس المال (ج.م)
+          <input id="btCapital" class="input" type="number" value="100000" min="1000" step="1000" />
+        </label>
+        <label>مخاطرة الصفقة (%)
+          <input id="btRisk" class="input" type="number" value="1" min="0.1" max="10" step="0.1" />
+        </label>
+        <label>الهدف
+          <select id="btTp" class="input select">
+            <option value="tp1">هدف 1</option>
+            <option value="tp2">هدف 2</option>
+          </select>
+        </label>
+        <label>أقصى مدة (شموع)
+          <input id="btMaxBars" class="input" type="number" value="25" min="3" max="120" />
+        </label>
+        <button class="btn wide" type="submit">شغّل الباك تست</button>
+      </form>
+      <div id="btResult" class="empty">شغّل الباك تست عشان تشوف النتيجة.</div>
+      <div class="card">
+        <div class="card-head"><h2>مختبر البحث</h2><span class="muted small">12 تركيبة × كل السوق · تصحيح تعدد الاختبارات</span></div>
+        <p class="small muted" style="margin-top:0">بيجرّب إعدادات مختلفة لنفس محرك القرار على كل الأسهم، يرتّبها بالتحقق خارج العينة، ويحكم عليها بعد تصحيح Bonferroni — عشان أي نتيجة حلوة تكون مش صدفة. ممكن ياخد دقيقة.</p>
+        <button id="researchRun" class="btn">شغّل مختبر البحث</button>
+        <div id="researchResult"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>بيانات السوق من مصدر عام (ممكن تكون متأخرة ~15 دقيقة).</span>
+    <span>محرك قواعد حتمي — مش توصية استثمارية ومفيش ضمان للربح.</span>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

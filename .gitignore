@@ -1,0 +1,6 @@
+data/cache/
+data/intraday/*.csv
+reports/
+node_modules/
+*.log
+tunnel-url.txt
