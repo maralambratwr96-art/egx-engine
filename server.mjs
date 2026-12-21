@@ -15,10 +15,11 @@ import { loadIntradayCandles } from "./lib/intraday.mjs";
 import { loadMacro } from "./lib/macro.mjs";
 import { readJournal, logPlanDecisions, evaluateEntry, summarizeJournal } from "./lib/journal.mjs";
 import { TF, scanMarket, marketContext } from "./lib/scanner.mjs";
+import { storagePath } from "./lib/storage.mjs";
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, "public");
-const REPORTS_DIR = path.join(ROOT, "reports");
+const REPORTS_DIR = storagePath("reports");
 const PORT = Number(process.env.PORT || 4310);
 const HOST = process.env.HOST || "127.0.0.1";
 
@@ -146,6 +147,10 @@ async function getPlan({ refresh = false } = {}) {
 async function handleApi(req, res, url) {
   const p = url.pathname;
   const q = url.searchParams;
+
+  if (p === "/api/health" && req.method === "GET") {
+    return json(res, { ok: true, name: "egx-engine", uptime: Math.round(process.uptime()) });
+  }
 
   const expensive =
     (p === "/api/backtest" && req.method === "POST") ||
@@ -423,6 +428,10 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`\n  EGX ENGINE شغال على http://${HOST}:${PORT}\n  ${UNIVERSE.length} سهم مصري · بيانات حقيقية من السوق\n`);
-});
+if (!process.env.VERCEL) {
+  server.listen(PORT, HOST, () => {
+    console.log(`\n  EGX ENGINE شغال على http://${HOST}:${PORT}\n  ${UNIVERSE.length} سهم مصري · بيانات حقيقية من السوق\n`);
+  });
+}
+
+export { handleApi };
