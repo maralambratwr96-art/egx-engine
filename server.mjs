@@ -166,6 +166,7 @@ async function handleApi(req, res, url) {
       version: "1.0.0",
       egx: EGX,
       macro: await loadMacro(),
+      ads: { adsenseClient: process.env.ADSENSE_CLIENT || null },
       universeCount: UNIVERSE.length,
       session: sessionState(),
       tfs: Object.keys(TF),

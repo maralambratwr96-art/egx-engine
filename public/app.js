@@ -1123,6 +1123,29 @@ function bindShare() {
   });
 }
 
+/* ═══════════════ الإعلانات (تتفعل لما يتضبط ADSENSE_CLIENT) ═══════════════ */
+function setupAds() {
+  const client = state.config?.ads?.adsenseClient;
+  if (!client) return;
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(client)}`;
+  script.crossOrigin = "anonymous";
+  document.head.appendChild(script);
+  for (const id of ["adTop", "adBottom"]) {
+    const slot = document.getElementById(id);
+    if (!slot) continue;
+    slot.hidden = false;
+    slot.classList.add("visible");
+    slot.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(client)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch {
+      // الإعلانات مش حرجة للتطبيق
+    }
+  }
+}
+
 /* ═══════════════ الإقلاع ═══════════════ */
 function populateSelects() {
   const options = state.universe
@@ -1160,6 +1183,7 @@ async function init() {
     state.config = cfg;
     state.universe = uni.universe;
     populateSelects();
+    setupAds();
   } catch (e) {
     toast(`تعذر تحميل إعدادات السوق: ${e.message}`);
   }
