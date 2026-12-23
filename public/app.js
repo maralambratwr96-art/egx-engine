@@ -1099,6 +1099,30 @@ function renderJournal(d) {
     `<tr><td colspan="11" class="empty-cell">مفيش قرارات مسجلة لسه — أول خطة بتتولد بتسجل قراراتها تلقائيًا.</td></tr>`;
 }
 
+/* ═══════════════ مشاركة الموقع ═══════════════ */
+function bindShare() {
+  const url = location.origin + "/";
+  const text = "EGX ENGINE — محرك تحليل البورصة المصرية";
+  const enc = encodeURIComponent;
+  $$("[data-share]").forEach((a) => {
+    const net = a.dataset.share;
+    a.href =
+      net === "wa" ? `https://wa.me/?text=${enc(text + " " + url)}`
+        : net === "fb" ? `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`
+          : net === "tg" ? `https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`
+            : net === "x" ? `https://twitter.com/intent/tweet?url=${enc(url)}&text=${enc(text)}`
+              : "#";
+  });
+  $("#copyLink")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast("اتنسخ الرابط ✅");
+    } catch {
+      toast(url);
+    }
+  });
+}
+
 /* ═══════════════ الإقلاع ═══════════════ */
 function populateSelects() {
   const options = state.universe
@@ -1116,6 +1140,7 @@ async function init() {
   bindScan();
   bindAnalyze();
   bindBacktest();
+  bindShare();
   document.addEventListener("click", (e) => {
     const el = e.target.closest("[data-symbol]");
     if (el) openSymbol(el.dataset.symbol);
