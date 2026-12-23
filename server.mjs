@@ -149,7 +149,7 @@ async function handleApi(req, res, url) {
   const q = url.searchParams;
 
   if (p === "/api/health" && req.method === "GET") {
-    return json(res, { ok: true, name: "egx-engine", uptime: Math.round(process.uptime()) });
+    return json(res, { ok: true, name: "egxon", uptime: Math.round(process.uptime()) });
   }
 
   const expensive =
@@ -407,7 +407,7 @@ async function handleApi(req, res, url) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   try {
-    if (url.pathname === "/healthz") return json(res, { ok: true, name: "egx-engine", uptime: Math.round(process.uptime()) });
+    if (url.pathname === "/healthz") return json(res, { ok: true, name: "egxon", uptime: Math.round(process.uptime()) });
     // SEO: robots و sitemap بيتولدا بنفس الدومين اللي الطلب جاي منه
     if (url.pathname === "/robots.txt") {
       const origin = `${req.headers["x-forwarded-proto"] || "http"}://${req.headers.host}`;
