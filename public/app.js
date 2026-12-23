@@ -1111,6 +1111,7 @@ function populateSelects() {
 async function init() {
   renderClock();
   setInterval(renderClock, 30000);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
   bindTabs();
   bindScan();
   bindAnalyze();

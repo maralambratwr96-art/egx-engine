@@ -4,3 +4,7 @@ reports/
 node_modules/
 *.log
 tunnel-url.txt
+*.apk
+*.aab
+*.keystore
+*.jks
