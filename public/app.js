@@ -1102,7 +1102,7 @@ function renderJournal(d) {
 /* ═══════════════ مشاركة الموقع ═══════════════ */
 function bindShare() {
   const url = location.origin + "/";
-  const text = "EGX ENGINE — محرك تحليل البورصة المصرية";
+  const text = "EGXON — محرك تحليل البورصة المصرية";
   const enc = encodeURIComponent;
   $$("[data-share]").forEach((a) => {
     const net = a.dataset.share;

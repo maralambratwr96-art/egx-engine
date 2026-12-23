@@ -1,5 +1,5 @@
 ---
-title: EGX Engine
+title: EGXON
 emoji: 📈
 colorFrom: green
 colorTo: gray
@@ -8,7 +8,7 @@ app_port: 4310
 pinned: false
 ---
 
-# EGX ENGINE
+# EGXON
 
 محرك تحليل حتمي للبورصة المصرية: مسح 44 سهم، قرارات بالقواعد، خطة يومية، باك تست، وعائد حقيقي مقابل الأذون.
 

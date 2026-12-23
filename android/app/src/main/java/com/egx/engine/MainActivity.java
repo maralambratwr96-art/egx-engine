@@ -13,7 +13,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private static final String HOME = "https://egx-engine-seven.vercel.app/";
+    private static final String HOME = "https://egxon.vercel.app/";
     private WebView web;
 
     @Override

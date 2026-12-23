@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://egx-engine-seven.vercel.app/sitemap.xml
+Sitemap: https://egxon.vercel.app/sitemap.xml

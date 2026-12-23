@@ -1,10 +1,10 @@
-# EGX ENGINE 🇪🇬📈
+# EGXON 🇪🇬📈
 
 محرك تحليلي حتمي مستقل للبورصة المصرية (EGX): بيمسح السوق كله، بيقيّم كل سهم بقواعد محسوبة بالكود، بيطلع خطة لليوم اللي بعده، وبيختبر الاستراتيجية على تاريخ السوق الحقيقي.
 
 > **مهم:** ده محرك قرار بالقواعد — مش توصية استثمارية ومفيش ضمان للربح. الأرقام كلها من بيانات سوق حقيقية، والقرار النهائي دايمًا للمستخدم.
 
-> **أونلاين:** https://egx-engine-seven.vercel.app
+> **أونلاين:** https://egxon.vercel.app
 
 ---
 
@@ -232,8 +232,8 @@ curl -X POST http://127.0.0.1:4310/api/backtest \
 
 ## النشر والتطبيق
 
-- **الموقع المباشر:** https://egx-engine-seven.vercel.app (Vercel · خطة Hobby مجانية)
+- **الموقع المباشر:** https://egxon.vercel.app (Vercel · خطة Hobby مجانية)
 - **تطبيق أندرويد:** كود في `android/` — Package `com.egx.engine` · APK مبني باسم `EGX-ENGINE.apk`
 - **PWA:** الموقع قابل للتثبيت كتطبيق من المتصفح (manifest + service worker).
 - **دليل المتاجر والتكاليف وخطوات Google Play:** شوف `STORE.md`.
-- **سياسة الخصوصية:** https://egx-engine-seven.vercel.app/privacy.html
+- **سياسة الخصوصية:** https://egxon.vercel.app/privacy.html

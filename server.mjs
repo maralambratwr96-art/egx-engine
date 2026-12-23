@@ -1,4 +1,4 @@
-// سيرفر EGX ENGINE: ملفات ثابتة + API للتحليل والمسح والخطة والباك تست
+// سيرفر EGXON: ملفات ثابتة + API للتحليل والمسح والخطة والباك تست
 import http from "node:http";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -162,7 +162,7 @@ async function handleApi(req, res, url) {
   if (p === "/api/config" && req.method === "GET") {
     return json(res, {
       ok: true,
-      name: "EGX ENGINE",
+      name: "EGXON",
       version: "1.0.0",
       egx: EGX,
       macro: await loadMacro(),
@@ -430,7 +430,7 @@ const server = http.createServer(async (req, res) => {
 
 if (!process.env.VERCEL) {
   server.listen(PORT, HOST, () => {
-    console.log(`\n  EGX ENGINE شغال على http://${HOST}:${PORT}\n  ${UNIVERSE.length} سهم مصري · بيانات حقيقية من السوق\n`);
+    console.log(`\n  EGXON شغال على http://${HOST}:${PORT}\n  ${UNIVERSE.length} سهم مصري · بيانات حقيقية من السوق\n`);
   });
 }
 
